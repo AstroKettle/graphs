@@ -5,18 +5,14 @@ import numpy as np
 
 G = nx.Graph()
 indexes = [(16-i,50-i) for i in range(0,17)]
-print(indexes)
 
 G.add_nodes_from(range(50))
 hub = [i for i in range(33,16,-1)]
-print(hub)
 
 for i in range(len(hub)):
     for i, k in indexes:
         G.add_edge(hub[0], i)
         G.add_edge(hub[0], k)
-    print(hub)
-    print(indexes)
     indexes.pop(0)
     hub.pop(0)
     
@@ -27,8 +23,9 @@ nx.draw_networkx(G, pos=nx.spring_layout(G))
 
 centrality = nx.eigenvector_centrality_numpy(G)  
 
-cent_vals = [centrality[i] for i in range(51)]
-print(cent_vals)
+cent_vals = [centrality[i] for i in range(50)]
+for i in range(len(cent_vals)):
+    print("Вершина ", i, ": ", cent_vals[i])
 n = len(cent_vals)
 indices = np.arange(n)
 
